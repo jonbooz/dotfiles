@@ -104,3 +104,44 @@ gb      Comment selected using block comment
     delete(functi*on calls)     dsf             function calls
 ```
 In visual mode, use `S)` to surround with `(v)`.
+
+## Obsidian
+
+Obsidian's built-in Vim mode (Settings → Editor → Vim key bindings) is
+CodeMirror's Vim emulation. The **Vimrc Support** community plugin loads
+[`obsidian/obsidian.vimrc`](../obsidian/obsidian.vimrc), which `links` puts at
+`~/Context/Notes/.obsidian.vimrc` (the vault root). It only supports mappings,
+`exmap … obcommand …`, and `set clipboard`: no Lua, functions, or autocmds.
+
+Helpful community plugins: **Relative Line Numbers**, **Jump to Link**
+(hop-style jumps), **Templater** (replaces `,m` templates/snippets), and
+optionally **Obsidian Git**.
+
+To find an Obsidian command ID to map, run `:obcommand` and open the dev
+console (Cmd+Opt+I). Reload the plugin or restart Obsidian after edits.
+Obsidian hotkeys take priority over Vim mode, so unbind conflicts in
+Settings → Hotkeys.
+
+**Normal Mode**
+```
+,vs  ,hs        Split vertical / horizontal (also <C-w>v, <C-w>s)
+<C-h/j/k/l>     Focus pane left/down/up/right (also <C-w>h/j/k/l)
+<C-w>q  ,bd     Close tab
+<C-w>o          Close other tabs
+H  L            Previous / next tab
+gd              Follow link
+,p              Quick switcher
+,/              Search vault
+,l              Reveal file in explorer
+za  zM  zR      Toggle fold / fold all / unfold all
+gcc             Toggle comment (%% %%)
+```
+
+**Visual Mode**
+```
+gc              Toggle comment
+s[  sb  si  s`  Surround with [[ ]], ** **, _ _, ` `
+```
+
+Not available vs. LazyVim: full surround motions (ys/cs/ds), flash, which-key,
+pane resizing, terminal, `:!` commands (`,mp`), LSP, undotree.

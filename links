@@ -12,3 +12,4 @@ mac    tmux/mac.conf    .config/tmux/local.conf
 mac    ghostty/config   .config/ghostty/config
 mac    skhd/*           .config/skhd/
 mac    amethyst/*.js    Library/Application Support/Amethyst/Layouts/
+mac    obsidian/obsidian.vimrc  Context/Notes/.obsidian.vimrc
