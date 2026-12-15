@@ -5,6 +5,10 @@
 " (Cmd+Opt+I). Reload the plugin or restart Obsidian after editing.
 "
 " Leader is ',' to match nvim. CM-vim has no mapleader, so it's written out.
+" CM-vim runs a built-in one-key command before waiting for a longer user
+" mapping, so the built-in ',' (repeat f/t backward) must be removed or every
+" ',xx' map fires ',' immediately. Same as nvim, where ',' is the leader.
+unmap ,
 
 set clipboard=unnamed
 
@@ -12,8 +16,9 @@ set clipboard=unnamed
 nmap Y y$
 vmap < <gv
 vmap > >gv
-nmap J H
-nmap K L
+" noremap so J/K reach the built-in H/L, not the tab maps below
+nnoremap J H
+nnoremap K L
 nmap ,V V`]
 vmap ,c "*y
 imap <C-u> <Esc>mzgUiw`za
@@ -31,8 +36,15 @@ exmap focusD  obcommand editor:focus-bottom
 exmap tabnext obcommand workspace:next-tab
 exmap tabprev obcommand workspace:previous-tab
 
+" :q / :wq close the tab (Obsidian autosaves; :w is built in)
+exmap q  obcommand workspace:close
+exmap wq obcommand workspace:close
+
 nmap ,vs :vsplit<CR>
 nmap ,hs :hsplit<CR>
+nmap ,| :vsplit<CR>
+nmap ,- :hsplit<CR>
+nmap ,wd :wclose<CR>
 nmap <C-w>v :vsplit<CR>
 nmap <C-w>s :hsplit<CR>
 nmap <C-w>q :wclose<CR>
@@ -46,8 +58,8 @@ nmap <C-w>l :focusR<CR>
 nmap <C-w>k :focusU<CR>
 nmap <C-w>j :focusD<CR>
 " LazyVim buffer cycling -> Obsidian tabs
-nmap <S-h> :tabprev<CR>
-nmap <S-l> :tabnext<CR>
+nmap H :tabprev<CR>
+nmap L :tabnext<CR>
 nmap ,bd :wclose<CR>
 
 " ---- Navigation / notes ----
@@ -65,6 +77,14 @@ nmap ,l :reveal<CR>
 " nmap <C-o> :back<CR>
 " nmap <C-i> :fwd<CR>
 
+" ---- Jump to Link plugin (flash-style hints; LazyVim's 's') ----
+" If these error with "command not found", run :obcommand and check the dev
+" console for the plugin's actual IDs.
+exmap jumpanywhere obcommand mrj-jump-to-link:activate-jump-to-anywhere
+exmap jumplink     obcommand mrj-jump-to-link:activate-jump-to-link
+nmap s :jumpanywhere<CR>
+nmap ,jl :jumplink<CR>
+
 " ---- Folding / comments ----
 exmap togglefold obcommand editor:toggle-fold
 exmap foldall    obcommand editor:fold-all
@@ -77,11 +97,12 @@ nmap gcc :comment<CR>
 vmap gc :comment<CR>
 
 " ---- Surround (visual selection, or word under cursor) ----
+" Under ',' because visual 's' is built in and there's no vunmap.
 exmap surround_wiki   surround [[ ]]
 exmap surround_bold   surround ** **
 exmap surround_italic surround _ _
 exmap surround_code   surround ` `
-vmap s[ :surround_wiki<CR>
-vmap sb :surround_bold<CR>
-vmap si :surround_italic<CR>
-vmap s` :surround_code<CR>
+vmap ,s[ :surround_wiki<CR>
+vmap ,sb :surround_bold<CR>
+vmap ,si :surround_italic<CR>
+vmap ,s` :surround_code<CR>

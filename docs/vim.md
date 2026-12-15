@@ -124,23 +124,42 @@ Settings → Hotkeys.
 
 **Normal Mode**
 ```
-,vs  ,hs        Split vertical / horizontal (also <C-w>v, <C-w>s)
-<C-h/j/k/l>     Focus pane left/down/up/right (also <C-w>h/j/k/l)
-<C-w>q  ,bd     Close tab
-<C-w>o          Close other tabs
-H  L            Previous / next tab
-gd              Follow link
-,p              Quick switcher
-,/              Search vault
-,l              Reveal file in explorer
-za  zM  zR      Toggle fold / fold all / unfold all
-gcc             Toggle comment (%% %%)
+,           Leader (the built-in `,` motion is unmapped, as in nvim)
+Y           Yank to end of line
+J  K        Top / bottom of screen (built-in H / L)
+,V          Select the just-pasted text
+
+,vs  ,|     Split vertical    (also <C-w>v, :vsplit)
+,hs  ,-     Split horizontal  (also <C-w>s, :hsplit)
+<C-h/j/k/l> Focus pane left/down/up/right (also <C-w>h/j/k/l)
+H  L        Previous / next tab
+:q  :wq     Close tab (also <C-w>q, ,bd, ,wd)
+<C-w>o      Close other tabs
+
+s           Jump to Link: jump anywhere (hint labels)
+,jl         Jump to Link: jump to a link
+gd          Follow link under cursor
+,p          Quick switcher
+,/          Search vault
+,l          Reveal file in explorer
+za  zM  zR  Toggle fold / fold all / unfold all
+gcc         Toggle comment (%% %%)
 ```
 
 **Visual Mode**
 ```
-gc              Toggle comment
-s[  sb  si  s`  Surround with [[ ]], ** **, _ _, ` `
+< >         Indent / outdent, keep selection
+,c          Copy to system clipboard
+gc          Toggle comment
+,s[         Surround with [[ ]]
+,sb  ,si    Surround with ** ** / _ _
+,s`         Surround with ` `
+```
+
+**Insert Mode**
+```
+<C-u>       Uppercase the last typed word
+<C-e>       End of line (CodeMirror default on macOS)
 ```
 
 Not available vs. LazyVim: full surround motions (ys/cs/ds), flash, which-key,
