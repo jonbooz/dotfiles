@@ -126,6 +126,7 @@ Settings → Hotkeys.
 ```
 ,           Leader (the built-in `,` motion is unmapped, as in nvim)
 Y           Yank to end of line
+j  k        Move by wrapped line (counts are wrapped lines too)
 J  K        Top / bottom of screen (built-in H / L)
 ,V          Select the just-pasted text
 
