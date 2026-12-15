@@ -16,12 +16,10 @@ set clipboard=unnamed
 nmap Y y$
 vmap < <gv
 vmap > >gv
-" j/k move by wrapped (display) lines, like LazyVim. Unlike LazyVim, counts
-" (5j) also count display lines: CM-vim has no v:count expression maps.
-nnoremap j gj
-nnoremap k gk
-vnoremap j gj
-vnoremap k gk
+" j/k like LazyVim: no count moves by wrapped line (gj/gk), a count (5j)
+" moves real lines to match relative numbers. Defined in .obsidian.vimrc.js
+" (needs Vimrc Support's "Support JS commands" setting).
+jsfile .obsidian.vimrc.js {setupSmartLines()}
 " noremap so J/K reach the built-in H/L, not the tab maps below
 nnoremap J H
 nnoremap K L

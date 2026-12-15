@@ -110,7 +110,9 @@ In visual mode, use `S)` to surround with `(v)`.
 Obsidian's built-in Vim mode (Settings → Editor → Vim key bindings) is
 CodeMirror's Vim emulation. The **Vimrc Support** community plugin loads
 [`obsidian/obsidian.vimrc`](../obsidian/obsidian.vimrc), which `links` puts at
-`~/Context/Notes/.obsidian.vimrc` (the vault root). It only supports mappings,
+`~/Context/Notes/.obsidian.vimrc` (the vault root), along with
+[`obsidian/obsidian.vimrc.js`](../obsidian/obsidian.vimrc.js) for the j/k
+motion (turn on the plugin's "Support JS commands" setting). It only supports mappings,
 `exmap … obcommand …`, and `set clipboard`: no Lua, functions, or autocmds.
 
 Helpful community plugins: **Relative Line Numbers**, **Jump to Link**
@@ -126,7 +128,7 @@ Settings → Hotkeys.
 ```
 ,           Leader (the built-in `,` motion is unmapped, as in nvim)
 Y           Yank to end of line
-j  k        Move by wrapped line (counts are wrapped lines too)
+j  k        Move by wrapped line; with a count (5j), by real line
 J  K        Top / bottom of screen (built-in H / L)
 ,V          Select the just-pasted text
 
